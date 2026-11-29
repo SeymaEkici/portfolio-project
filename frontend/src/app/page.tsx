@@ -42,7 +42,9 @@ export default function HomePage() {
           <HeroRipple />
         </section>
 
-        <CareerTimeline />
+        <div id="career" className="scroll-mt-24">
+          <CareerTimeline />
+        </div>
 
         <section id="projects" className="scroll-mt-24 py-20 sm:py-24">
           <SectionHeading title={t('sections.selectedWork.title')} />

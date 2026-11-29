@@ -4,9 +4,9 @@ export const translations = {
   tr: {
     header: {
       nav: {
+        career: 'Kariyer',
         projects: 'Projeler',
         experience: 'Deneyim',
-        skills: 'Yetenekler',
         lab: 'Laboratuvar',
         contact: 'İletişim',
       },
@@ -98,9 +98,9 @@ export const translations = {
   en: {
     header: {
       nav: {
+        career: 'Career',
         projects: 'Projects',
         experience: 'Experience',
-        skills: 'Skills',
         lab: 'Lab',
         contact: 'Contact',
       },
