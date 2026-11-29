@@ -79,7 +79,7 @@ export default function HomePage() {
         </section>
 
         <section id="contact" className="scroll-mt-24 border-t border-zinc-200 py-20 dark:border-zinc-800 sm:py-24">
-          <SectionHeading title={t('sections.contact.title')} note={t('sections.contact.note')} />
+          <SectionHeading title={t('sections.contact.title')}/>
           <ContactForm />
         </section>
       </main>

@@ -36,7 +36,7 @@ export const translations = {
         text: 'Günlük işimin ötesinde çalışmamı şekillendiren fikirler, araçlar ve sorular için küçük bir alan.',
       },
       lab: { title: 'Küçük bir deney alanı', note: 'Merak ediyorsanız birkaç komut.' },
-      contact: { title: 'Bir sohbet başlatalım', note: 'Aklınızda özenli bir proje mi var? Duymak isterim.' },
+      contact: { title: 'Bir sohbet başlatalım'},
     },
     careerTimeline: {
       heading: 'Kariyer',
@@ -130,7 +130,7 @@ export const translations = {
         text: 'A little space for the ideas, tools, and questions shaping my work beyond the day-to-day.',
       },
       lab: { title: 'A small sandbox', note: 'A few commands, if you are curious.' },
-      contact: { title: 'Start a conversation', note: 'Have a thoughtful project in mind? I would love to hear about it.' },
+      contact: { title: 'Start a conversation' },
     },
     careerTimeline: {
       heading: 'Career',
