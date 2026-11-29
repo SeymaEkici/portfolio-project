@@ -17,23 +17,10 @@ interface TimelineItem {
 const ITEMS: Record<'tr' | 'en', TimelineItem[]> = {
   tr: [
     {
-      period: '2026 — Devam ediyor',
-      title: 'Freelance Yazılımcı',
-      org: 'Serbest çalışma',
-      description: 'Web geliştirici olarak freelance projeler üzerinde çalışıyorum.',
-      current: true,
-    },
-    {
-      period: 'Temmuz 2025',
-      title: 'Bilgisayar Mühendisliği Mezuniyeti',
-      org: 'Ostim Teknik Üniversitesi',
-      description: 'Lisans eğitimimi tamamladım.',
-    },
-    {
-      period: '2025',
-      title: 'Uzun Dönem Stajyer — Masaüstü ve Web Geliştirici',
-      org: 'Bilgi Teknolojileri ve İletişim Kurumu (BTK)',
-      description: 'Masaüstü uygulamalar ve web geliştirme üzerine uzun dönem stajımı tamamladım.',
+      period: '2023',
+      title: 'Backend Geliştirici Stajyeri',
+      org: 'İnnova Bilişim Çözümleri',
+      description: 'Ürün geliştirme takımında backend geliştirici olarak staj yaptım.',
     },
     {
       period: '2024',
@@ -42,31 +29,31 @@ const ITEMS: Record<'tr' | 'en', TimelineItem[]> = {
       description: 'MVC mimarisiyle masaüstü uygulama geliştirme stajı yaptım.',
     },
     {
-      period: '2023',
-      title: 'Backend Geliştirici Stajyeri',
-      org: 'İnnova Bilişim Çözümleri',
-      description: 'Ürün geliştirme takımında backend geliştirici olarak staj yaptım.',
+      period: '2025',
+      title: 'Uzun Dönem Stajyer — Masaüstü ve Web Geliştirici',
+      org: 'Bilgi Teknolojileri ve İletişim Kurumu (BTK)',
+      description: 'Masaüstü uygulamalar ve web geliştirme üzerine uzun dönem stajımı tamamladım.',
+    },
+    {
+      period: 'Temmuz 2025',
+      title: 'Bilgisayar Mühendisliği Mezuniyeti',
+      org: 'Ostim Teknik Üniversitesi',
+      description: 'Lisans eğitimimi tamamladım.',
+    },
+    {
+      period: '2026 — Devam ediyor',
+      title: 'Freelance Yazılımcı',
+      org: 'Serbest çalışma',
+      description: 'Web geliştirici olarak freelance projeler üzerinde çalışıyorum.',
+      current: true,
     },
   ],
   en: [
     {
-      period: '2026 — Present',
-      title: 'Freelance Developer',
-      org: 'Self-employed',
-      description: 'Working on freelance web development projects.',
-      current: true,
-    },
-    {
-      period: 'July 2025',
-      title: 'B.Sc. in Computer Engineering',
-      org: 'Ostim Technical University',
-      description: 'Completed my undergraduate degree.',
-    },
-    {
-      period: '2025',
-      title: 'Long-Term Intern — Desktop & Web Developer',
-      org: 'Information and Communication Technologies Authority (BTK)',
-      description: 'Completed a long-term internship building desktop applications and web software.',
+      period: '2023',
+      title: 'Backend Developer Intern',
+      org: 'İnnova Bilişim Çözümleri',
+      description: 'Interned as a backend developer on the product engineering team.',
     },
     {
       period: '2024',
@@ -75,10 +62,23 @@ const ITEMS: Record<'tr' | 'en', TimelineItem[]> = {
       description: 'Interned building desktop applications with an MVC architecture.',
     },
     {
-      period: '2023',
-      title: 'Backend Developer Intern',
-      org: 'İnnova Bilişim Çözümleri',
-      description: 'Interned as a backend developer on the product engineering team.',
+      period: '2025',
+      title: 'Long-Term Intern — Desktop & Web Developer',
+      org: 'Information and Communication Technologies Authority (BTK)',
+      description: 'Completed a long-term internship building desktop applications and web software.',
+    },
+    {
+      period: 'July 2025',
+      title: 'B.Sc. in Computer Engineering',
+      org: 'Ostim Technical University',
+      description: 'Completed my undergraduate degree.',
+    },
+    {
+      period: '2026 — Present',
+      title: 'Freelance Developer',
+      org: 'Self-employed',
+      description: 'Working on freelance web development projects.',
+      current: true,
     },
   ],
 };
@@ -134,10 +134,11 @@ export default function CareerTimeline() {
 
   const points = useMemo(() => buildWavePoints(items.length), [items.length]);
   const staticD = useMemo(() => pathThrough(points), [points]);
-  // Flow line travels oldest -> current: reverse the points so the path's
-  // start (dashoffset = pathLength) is the oldest node and its end
-  // (dashoffset = 0) lands exactly on the current node.
-  const flowD = useMemo(() => pathThrough([...points].reverse()), [points]);
+  // Items now run oldest (left) -> current (right), so the natural point
+  // order already is the oldest-to-current direction the flow line should
+  // draw in. No reversal needed here — the earlier version reversed because
+  // current used to be the leftmost item.
+  const flowD = useMemo(() => pathThrough(points), [points]);
 
   const sectionRef = useRef<HTMLElement | null>(null);
   const [inView, setInView] = useState(false);
