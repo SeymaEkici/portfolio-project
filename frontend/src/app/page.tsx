@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowDown, ArrowUpRight, Braces } from 'lucide-react';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import CareerTimeline from '@/components/CareerTimeline';
 import ContactForm from '@/components/ContactForm';
@@ -50,16 +50,25 @@ export default function HomePage() {
         </section>
 
         <section id="experience" className="scroll-mt-24 border-t border-border py-20 sm:py-24">
-          <SectionHeading title={t('sections.experience.title')} note={t('sections.experience.note')} />
+          <SectionHeading title={t('sections.experience.title')} />
           <div className="grid gap-12 lg:grid-cols-[.8fr_1.2fr]">
             <div className="border-l border-border pl-6">
-              <p className="text-xs text-muted-foreground">{t('experienceBlock.currentPractice')}</p>
-              <h3 className="mt-3 text-balance text-lg font-medium">{t('experienceBlock.roleTitle')}</h3>
+              <h3 className="text-balance text-lg font-medium">{t('experienceBlock.roleTitle')}</h3>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">{t('experienceBlock.roleDescription')}</p>
-              <div className="mt-5 flex items-center gap-2 text-xs text-muted-foreground"><Braces size={14} /> {t('experienceBlock.remoteNote')}</div>
             </div>
-            <div id="skills" className="scroll-mt-24 grid gap-7 sm:grid-cols-2">
-              {skills.map(({ group, items }) => <div key={group} className="border-t border-border pt-4"><h3 className="text-xs text-muted-foreground">{group}</h3><ul className="mt-4 flex flex-wrap gap-2">{items.map(item => <li key={item} className="border border-border px-2.5 py-1.5 text-xs">{item}</li>)}</ul></div>)}
+            <div id="skills" className="scroll-mt-24 grid gap-x-7 gap-y-10 sm:grid-cols-2">
+              {skills.map(({ group, items }) => (
+                <div key={group}>
+                  <h3 className="border-b border-border pb-3 text-sm font-medium text-foreground">{group}</h3>
+                  <ul className="mt-4 flex flex-wrap gap-2">
+                    {items.map(item => (
+                      <li key={item} className="rounded-[8px] border border-border bg-card px-3 py-1.5 text-xs text-foreground">
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
           </div>
         </section>

@@ -29,7 +29,7 @@ export const translations = {
     },
     sections: {
       selectedWork: { title: 'Projeler' },
-      experience: { title: 'Deneyim ve Yetkinlikler', note: 'Nasıl düşündüğüm, neler kullandığım ve nerede değer kattığım.' },
+      experience: { title: 'Deneyim ve Yetkinlikler' },
       exploring: {
         title: 'Şu anda keşfettiklerim',
         note: 'Şu anda ilgimi çeken şeylerin canlı bir kaydı.',
@@ -43,11 +43,10 @@ export const translations = {
       note: 'Stajlardan bugüne kısa bir yolculuk.',
       current: 'Güncel',
     },
+    skillsGroups: { languages: 'Diller', frontend: 'Frontend', backend: 'Backend', practice: 'Pratik' },
     experienceBlock: {
-      currentPractice: 'Güncel çalışma',
       roleTitle: 'Full-stack geliştirici',
       roleDescription: "Uçtan uca web deneyimleri geliştiriyorum: özenli arayüzlerden güvenilir API'lere ve veri modellerine kadar.",
-      remoteNote: 'Ürün mühendisliği · Uzaktan',
     },
     featuredProjects: {
       heading: 'Öne çıkan projeler',
@@ -121,7 +120,7 @@ export const translations = {
     },
     sections: {
       selectedWork: { title: 'Projects' },
-      experience: { title: 'Experience & Capabilities', note: 'How I think, what I use, and where I add value.' },
+      experience: { title: 'Experience & Capabilities' },
       exploring: {
         title: 'Currently exploring',
         note: 'A living log of what has my attention right now.',
@@ -136,6 +135,10 @@ export const translations = {
       current: 'Current',
     },
     skillsGroups: { languages: 'Languages', frontend: 'Frontend', backend: 'Backend', practice: 'Practice' },
+    experienceBlock: {
+      roleTitle: 'Full-stack developer',
+      roleDescription: 'I build end-to-end web experiences: from considered interfaces to reliable APIs and data models.',
+    },
     garden: {
       buildingLabel: 'Building',
       buildingTitle: 'Reliable, observable backend systems',
