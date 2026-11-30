@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -10,7 +10,7 @@ import { getProjects, updateProject } from '@/services/project.service';
 import { Button } from '@/components/ui/button';
 import type { Project } from '@/types';
 
-export default function EditProjectPage() {
+function EditProjectForm() {
   const { id: projectId } = useParams<{ id: string }>();
   const router = useRouter();
   const queryClient = useQueryClient();
@@ -20,8 +20,6 @@ export default function EditProjectPage() {
   const [error, setError] = useState('');
   const [initialized, setInitialized] = useState(false);
 
-  // Reuses the same cache key as the dashboard list — instant if the admin
-  // came from there, a fresh fetch if this URL is opened directly.
   const { data: projects = [], isLoading: isLoadingProjects } = useQuery({
     queryKey: ['admin-projects'],
     queryFn: () => getProjects(),
@@ -238,5 +236,19 @@ export default function EditProjectPage() {
         </div>
       </form>
     </div>
+  );
+}
+
+export default function EditProjectPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex min-h-[50vh] items-center justify-center">
+          <Loader2 className="w-6 h-6 animate-spin text-muted-foreground" />
+        </div>
+      }
+    >
+      <EditProjectForm />
+    </Suspense>
   );
 }
