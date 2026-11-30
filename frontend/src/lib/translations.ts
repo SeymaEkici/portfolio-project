@@ -92,7 +92,7 @@ export const translations = {
       sendButton: 'Mesaj gönder',
     },
     footer: {
-      copyright: '© 2026 Şeyma Ekici. Next.js, TypeScript ve özenle inşa edildi.',
+      copyright: '© 2026 Şeyma Ekici.',
     },
   },
   en: {
@@ -194,7 +194,7 @@ export const translations = {
       sendButton: 'Send message',
     },
     footer: {
-      copyright: '© 2026 Şeyma Ekici. Built with Next.js, TypeScript & care.',
+      copyright: '© 2026 Şeyma Ekici.',
     },
   },
 } satisfies Record<Lang, unknown>;
