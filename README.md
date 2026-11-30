@@ -2,7 +2,7 @@
 
 A production-deployed, bilingual (TR/EN) portfolio built as a real full-stack system: a Next.js frontend, a layered Express API, PostgreSQL via Prisma, and a protected admin panel that manages the site's content.
 
-**Live:** https://portfolio-project-delta-navy.vercel.app
+**Live:** https://seymaekici.vercel.app
 
 ---
 
@@ -286,7 +286,7 @@ Base URL: `/api` · Responses follow `{ status, data | message }`.
 
 - GitHub: [@SeymaEkici](https://github.com/SeymaEkici)
 - LinkedIn: [Şeyma Ekici](https://www.linkedin.com/in/%C5%9Feyma-ekici-b2679a244/)
-- Portfolio: https://portfolio-project-delta-navy.vercel.app
+- Portfolio: https://seymaekici.vercel.app
 
 ---
 
