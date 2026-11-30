@@ -17,7 +17,6 @@ export const createProjectSchema = z.object({
   body: z.object(projectCore),
 });
 
-// Update işleminde tüm alanlar opsiyonel (partial) olur
 export const updateProjectSchema = z.object({
   body: z.object(projectCore).partial(),
   params: z.object({
@@ -25,5 +24,19 @@ export const updateProjectSchema = z.object({
   }),
 });
 
+export const reorderProjectsSchema = z.object({
+  body: z.object({
+    items: z
+      .array(
+        z.object({
+          id: z.string().uuid('Geçersiz proje ID.'),
+          order: z.number().int(),
+        })
+      )
+      .min(1, 'En az bir proje gereklidir.'),
+  }),
+});
+
 export type CreateProjectInput = z.infer<typeof createProjectSchema>['body'];
 export type UpdateProjectInput = z.infer<typeof updateProjectSchema>['body'];
+export type ReorderProjectsInput = z.infer<typeof reorderProjectsSchema>['body'];
