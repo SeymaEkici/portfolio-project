@@ -44,8 +44,6 @@ The full rationale is documented in [`DESIGN.md`](./DESIGN.md). The key decision
 | Projects: manual reordering, featured toggle | ✅ |
 | Projects: image upload to Cloudinary | ✅ |
 | Messages: list, delete | ✅ UI · mark-as-read is API-only |
-| Skills: create, update, delete | ✅ API · admin UI planned |
-| Experience: CRUD | 🗓 Schema exists · API/UI planned |
 
 ---
 
